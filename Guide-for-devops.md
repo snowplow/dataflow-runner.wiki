@@ -52,7 +52,6 @@ USAGE:
 
 OPTIONS:
    --config value  Config path for command
-   --region value  AWS region to use
 ```
 
 ```bash
@@ -65,7 +64,6 @@ USAGE:
 
 OPTIONS:
    --config value       Config path for command
-   --region value       AWS region to use
    --emr-cluster value  Cluster ID
-   --time               Blocks execution of the jobflow steps
+   --sync               Synchronous execution of the jobflow steps
 ```
