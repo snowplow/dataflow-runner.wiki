@@ -22,15 +22,17 @@ USAGE:
    dataflow-runner [global options] command [command options] [arguments...]
 
 VERSION:
-   0.1.0
+   0.1.0-rc1
 
 AUTHOR:
    Joshua Beemster <support@snowplowanalytics.com>
 
 COMMANDS:
-     up       Launches a new EMR cluster
-     run      Adds jobflow steps to a running EMR cluster
-     help, h  Shows a list of commands or help for one command
+     up             Launches a new EMR cluster
+     run            Adds jobflow steps to a running EMR cluster
+     down           Terminates a running EMR cluster
+     run-transient  Launches, runs and then terminates an EMR cluster
+     help, h        Shows a list of commands or help for one command
 
 GLOBAL OPTIONS:
    --help, -h     show help
@@ -38,32 +40,4 @@ GLOBAL OPTIONS:
 
 COPYRIGHT:
    (c) 2016-2017 Snowplow Analytics, LTD
-```
-
-To get help with specific commands:
-
-```bash
-./dataflow-runner help up
-NAME:
-   dataflow-runner up - Launches a new EMR cluster
-
-USAGE:
-   dataflow-runner up [command options] [arguments...]
-
-OPTIONS:
-   --config value  Config path for command
-```
-
-```bash
-./dataflow-runner help run
-NAME:
-   dataflow-runner run - Adds jobflow steps to a running EMR cluster
-
-USAGE:
-   dataflow-runner run [command options] [arguments...]
-
-OPTIONS:
-   --config value       Config path for command
-   --emr-cluster value  Cluster ID
-   --sync               Synchronous execution of the jobflow steps
 ```
