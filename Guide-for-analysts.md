@@ -22,9 +22,67 @@ See the [User Guide](#user_quide) section below for more.
 
 ### CLI Commands
 
-There are several command line commands that can be used:
+There are several commands that can be used to manage your data-flow fabric.
 
-*
+#### `up`: Launches a new EMR cluster
+
+```bash
+NAME:
+   dataflow-runner up - Launches a new EMR cluster
+
+USAGE:
+   dataflow-runner up [command options] [arguments...]
+
+OPTIONS:
+   --emr-config value  EMR config path
+   --vars value        Variables that will be used by the templater
+```
+
+#### `run`: Adds jobflow steps to a running EMR cluster
+
+```bash
+NAME:
+   dataflow-runner run - Adds jobflow steps to a running EMR cluster
+
+USAGE:
+   dataflow-runner run [command options] [arguments...]
+
+OPTIONS:
+   --emr-playbook value  Playbook path
+   --emr-cluster value   Jobflow ID
+   --async               Asynchronous execution of the jobflow steps
+   --vars value          Variables that will be used by the templater
+```
+
+#### `down`: Terminates a running EMR cluster
+
+```bash
+NAME:
+   dataflow-runner down - Terminates a running EMR cluster
+
+USAGE:
+   dataflow-runner down [command options] [arguments...]
+
+OPTIONS:
+   --emr-config value   EMR config path
+   --emr-cluster value  Jobflow ID
+   --vars value         Variables that will be used by the templater
+```
+
+#### `run-transient`: Launches, runs and then terminates an EMR cluster
+
+```bash
+NAME:
+   dataflow-runner run-transient - Launches, runs and then terminates an EMR cluster
+
+USAGE:
+   dataflow-runner run-transient [command options] [arguments...]
+
+OPTIONS:
+   --emr-config value    EMR config path
+   --emr-playbook value  Playbook path
+   --vars value          Variables that will be used by the templater
+```
 
 ### Cluster Configuration
 
