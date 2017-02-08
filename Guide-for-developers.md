@@ -23,6 +23,8 @@ To format the golang code in the source directory:
 guest> make format
 ```
 
+__Note__: Always run `format` before submitting any code.
+
 __Note__: The `make test` command also generates a code coverage file which can be found at `build/coverage/coverage.html`.
 
 ### Publishing
