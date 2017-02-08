@@ -22,7 +22,7 @@ USAGE:
    dataflow-runner [global options] command [command options] [arguments...]
 
 VERSION:
-   0.1.0-rc1
+   0.1.0
 
 AUTHOR:
    Joshua Beemster <support@snowplowanalytics.com>
