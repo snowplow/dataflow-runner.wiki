@@ -39,5 +39,5 @@ GLOBAL OPTIONS:
    --version, -v  print the version
 
 COPYRIGHT:
-   (c) 2016-2017 Snowplow Analytics, LTD
+   (c) 2016-2017 Snowplow Analytics Ltd
 ```
