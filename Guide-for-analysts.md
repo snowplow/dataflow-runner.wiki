@@ -41,6 +41,7 @@ OPTIONS:
 This command will launch a new cluster ready for step execution, the output should look something like the following:
 
 ```bash
+host> ./dataflow-runner up --emr-config ${emr-config-path}
 INFO[0001] Launching EMR cluster with name 'dataflow-runner - sample name'...
 INFO[0001] EMR cluster is in state STARTING - need state WAITING, checking again in 20 seconds...
 INFO[0021] EMR cluster is in state STARTING - need state WAITING, checking again in 20 seconds...
@@ -79,6 +80,7 @@ OPTIONS:
 This command adds new steps to the already running cluster.  By default this command is blocking - however if you wish to submit and forget simply supply the `--async` argument, the output should look something like the following:
 
 ```bash
+host> ./dataflow-runner run --emr-playbook ${emr-playbook-path} --emr-cluster j-2DPBXD87LSGP9
 INFO[0310] Successfully added 2 steps to the EMR cluster with jobflow id 'j-2DPBXD87LSGP9'...
 ERRO[0357] Step 'Combine Months' with id 's-9WZ0VFKC770J' was FAILED
 ERRO[0358] Step 'Combine Months 2' with id 's-37F9PKSXBHDAU' was CANCELLED
@@ -107,7 +109,10 @@ OPTIONS:
    --vars value         Variables that will be used by the templater
 ```
 
+When you are done with the EMR cluster you can terminate it by using the `down` command.  This takes the original emr configuration and the job flow id to then go and terminate the cluster, the output should look something like the following:
+
 ```bash
+host> ./dataflow-runner down --emr-config ${emr-config-path} --emr-cluster j-2DPBXD87LSGP9
 INFO[0358] Terminating EMR cluster with jobflow id 'j-2DPBXD87LSGP9'...
 INFO[0358] EMR cluster is in state TERMINATING - need state TERMINATED, checking again in 20 seconds...
 INFO[0378] EMR cluster is in state TERMINATING - need state TERMINATED, checking again in 20 seconds...
@@ -130,6 +135,8 @@ OPTIONS:
    --emr-playbook value  Playbook path
    --vars value          Variables that will be used by the templater
 ```
+
+This command is a combination of `up`, `run` and `down` which is designed to mimic the current `EmrEtlRunner` behaviour.
 
 ### Cluster Configuration
 
