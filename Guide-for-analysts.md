@@ -157,6 +157,50 @@ For the playbook template see: [config/playbook.json.sample](https://github.com/
 
 Configuration files are run through Golang's [text template processor] [go-text-template]. The template processor can access all _variables_ defined on the command line using the `--vars` argument.
 
+For example to use the `--vars` argument with a playbook step:
+
+```json
+{
+  "type": "CUSTOM_JAR",
+  "name": "Combine Months",
+  "actionOnFailure": "CANCEL_AND_WAIT",
+  "jar": "s3://snowplow-hosted-assets/3-enrich/hadoop-event-recovery/snowplow-hadoop-event-recovery-0.2.0.jar",
+  "arguments": [
+    "com.snowplowanalytics.hadoop.scalding.SnowplowEventRecoveryJob",
+    "--hdfs",
+    "--input",
+    "hdfs:///local/monthly/{{ .inputVariable}}",
+    "--output",
+    "hdfs:///local/recovery/{{ .outputVariable}}"
+  ]
+}
+```
+
+You would then pass the following command:
+
+```bash
+host> ./dataflow-runner run --emr-playbook ${emr-playbook-path} --emr-cluster j-2DPBXD87LSGP9 --vars inputVariable,input,outputVariable,output
+```
+
+This would resolve to:
+
+```json
+{
+  "type": "CUSTOM_JAR",
+  "name": "Combine Months",
+  "actionOnFailure": "CANCEL_AND_WAIT",
+  "jar": "s3://snowplow-hosted-assets/3-enrich/hadoop-event-recovery/snowplow-hadoop-event-recovery-0.2.0.jar",
+  "arguments": [
+    "com.snowplowanalytics.hadoop.scalding.SnowplowEventRecoveryJob",
+    "--hdfs",
+    "--input",
+    "hdfs:///local/monthly/input",
+    "--output",
+    "hdfs:///local/recovery/output"
+  ]
+}
+```
+
 The following custom functions are also supported:
 
 * `nowWithFormat [timeFormat]`: where `timeFormat` is a valid Golang [time format] [go-time-format]
