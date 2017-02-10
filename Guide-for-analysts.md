@@ -38,7 +38,7 @@ OPTIONS:
    --vars value        Variables that will be used by the templater
 ```
 
-This command will launch a new cluster ready for step execution:
+This command will launch a new cluster ready for step execution, the output should look something like the following:
 
 ```bash
 INFO[0001] Launching EMR cluster with name 'dataflow-runner - sample name'...
@@ -76,6 +76,22 @@ OPTIONS:
    --vars value          Variables that will be used by the templater
 ```
 
+This command adds new steps to the already running cluster.  By default this command is blocking - however if you wish to submit and forget simply supply the `--async` argument, the output should look something like the following:
+
+```bash
+INFO[0310] Successfully added 2 steps to the EMR cluster with jobflow id 'j-2DPBXD87LSGP9'...
+ERRO[0357] Step 'Combine Months' with id 's-9WZ0VFKC770J' was FAILED
+ERRO[0358] Step 'Combine Months 2' with id 's-37F9PKSXBHDAU' was CANCELLED
+ERRO[0358] 2/2 steps failed to complete successfully
+```
+
+In this case my first step failed which meant that my second step was cancelled.  This behaviour is all dependant on your `actionOnFailure` - you can chose either to:
+
+1. "CANCEL_AND_WAIT": This will cancel all other currently queued jobs and return the cluster to a waiting state ready for new job submissions.
+2. "CONTINUE": This will go to the next step regardless of if it failed or not.
+
+__Note__: We have removed the ability to terminate the job flow on failure, to terminate you will need to use the `down` command.
+
 #### `down`: Terminates a running EMR cluster
 
 ```bash
@@ -89,6 +105,15 @@ OPTIONS:
    --emr-config value   EMR config path
    --emr-cluster value  Jobflow ID
    --vars value         Variables that will be used by the templater
+```
+
+```bash
+INFO[0358] Terminating EMR cluster with jobflow id 'j-2DPBXD87LSGP9'...
+INFO[0358] EMR cluster is in state TERMINATING - need state TERMINATED, checking again in 20 seconds...
+INFO[0378] EMR cluster is in state TERMINATING - need state TERMINATED, checking again in 20 seconds...
+INFO[0399] EMR cluster is in state TERMINATING - need state TERMINATED, checking again in 20 seconds...
+INFO[0420] EMR cluster is in state TERMINATING - need state TERMINATED, checking again in 20 seconds...
+INFO[0440] Transient EMR run completed successfully
 ```
 
 #### `run-transient`: Launches, runs and then terminates an EMR cluster
