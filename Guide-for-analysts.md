@@ -112,13 +112,13 @@ A cluster configuration contains all of the information needed to create a new c
 
 * Amazon Elastic MapReduce (AWS EMR)
 
-For the cluster template see: [config/config.yml.sample] [example-config]
+For the cluster template see: [config/cluster.json.sample](https://github.com/snowplow/dataflow-runner/blob/master/config/cluster.json.sample)
 
 ### Playbook Configuration
 
 A playbook consists of one of more _steps_. Steps are added to the cluster and run in series.
 
-For the playbook template see: [config/config.yml.sample] [example-config]
+For the playbook template see: [config/playbook.json.sample](https://github.com/snowplow/dataflow-runner/blob/master/config/playbook.json.sample)
 
 <a name="templates" />
 ### Templates
