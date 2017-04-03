@@ -4,15 +4,15 @@ Assuming you are running on **64bit**:
 
 ```bash
 # Linux
-$host wget http://dl.bintray.com/snowplow/snowplow-generic/dataflow_runner_0.1.0_linux_amd64.zip
-$host unzip dataflow_runner_0.1.0_linux_amd64.zip
+$host wget http://dl.bintray.com/snowplow/snowplow-generic/dataflow_runner_0.2.0_linux_amd64.zip
+$host unzip dataflow_runner_0.2.0_linux_amd64.zip
 
 # Windows
-C:\> Invoke-WebRequest -OutFile dataflow_runner_0.1.0_windows_amd64.zip http://dl.bintray.com/snowplow/snowplow-generic/dataflow_runner_0.1.0_windows_amd64.zip
+C:\> Invoke-WebRequest -OutFile dataflow_runner_0.2.0_windows_amd64.zip http://dl.bintray.com/snowplow/snowplow-generic/dataflow_runner_0.2.0_windows_amd64.zip
 
 # macOS
-$host wget http://dl.bintray.com/snowplow/snowplow-generic/dataflow_runner_0.1.0_darwin_amd64.zip
-$host unzip dataflow_runner_0.1.0_darwin_amd64.zip
+$host wget http://dl.bintray.com/snowplow/snowplow-generic/dataflow_runner_0.2.0_darwin_amd64.zip
+$host unzip dataflow_runner_0.2.0_darwin_amd64.zip
 ```
 
 See the [User Guide](#user_quide) section below for more.
