@@ -4,7 +4,7 @@ Assuming git, **[Vagrant][vagrant-install]** and **[VirtualBox][virtualbox-insta
 
 ```bash
  host> git clone https://github.com/snowplow/dataflow-runner
- host> cd sql-runner
+ host> cd dataflow-runner
  host> vagrant up && vagrant ssh
 guest> cd /opt/gopath/src/github.com/snowplow/dataflow-runner
 guest> make test
