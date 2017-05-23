@@ -4,8 +4,6 @@ Run templatable playbooks of Hadoop/Spark/et al jobs on Amazon EMR.
 
 # For analysts and data scientists
 
-
-
 * [**GUIDE FOR ANALYSTS**](Guide-for-analysts)
 
 # For devops and systems administrators

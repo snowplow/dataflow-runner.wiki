@@ -4,15 +4,15 @@ Assuming you are running on **64bit**:
 
 ```bash
 # Linux
-$host wget http://dl.bintray.com/snowplow/snowplow-generic/dataflow_runner_0.2.0_linux_amd64.zip
-$host unzip dataflow_runner_0.2.0_linux_amd64.zip
+$host wget http://dl.bintray.com/snowplow/snowplow-generic/dataflow_runner_0.3.0_linux_amd64.zip
+$host unzip dataflow_runner_0.3.0_linux_amd64.zip
 
 # Windows
-C:\> Invoke-WebRequest -OutFile dataflow_runner_0.2.0_windows_amd64.zip http://dl.bintray.com/snowplow/snowplow-generic/dataflow_runner_0.2.0_windows_amd64.zip
+C:\> Invoke-WebRequest -OutFile dataflow_runner_0.3.0_windows_amd64.zip http://dl.bintray.com/snowplow/snowplow-generic/dataflow_runner_0.3.0_windows_amd64.zip
 
 # macOS
-$host wget http://dl.bintray.com/snowplow/snowplow-generic/dataflow_runner_0.2.0_darwin_amd64.zip
-$host unzip dataflow_runner_0.2.0_darwin_amd64.zip
+$host wget http://dl.bintray.com/snowplow/snowplow-generic/dataflow_runner_0.3.0_darwin_amd64.zip
+$host unzip dataflow_runner_0.3.0_darwin_amd64.zip
 ```
 
 See the [User Guide](#user_quide) section below for more.
@@ -67,6 +67,9 @@ OPTIONS:
    --emr-playbook value  Playbook path
    --emr-cluster value   Jobflow ID
    --async               Asynchronous execution of the jobflow steps
+   --lock value          Path to the lock held for the duration of the jobflow steps. This is materialized by a file or a KV entry in Consul depending on the --consul flag.
+   --softLock value      Path to the lock held for the duration of the jobflow steps. This is materialized by a file or a KV entry in Consul depending on the --consul flag. Released no matter if the operation failed or succeeded.
+   --consul value        Address of the Consul server used for distributed locking
    --vars value          Variables that will be used by the templater
 ```
 
@@ -80,12 +83,29 @@ ERRO[0358] Step 'Combine Months 2' with id 's-37F9PKSXBHDAU' was CANCELLED
 ERRO[0358] 2/2 steps failed to complete successfully
 ```
 
-In this case my first step failed which meant that my second step was cancelled.  This behaviour is all dependant on your `actionOnFailure` - you can chose either to:
+In this case my first step failed which meant that my second step was cancelled.  This behaviour is dependent on your `actionOnFailure` - you can choose either to:
 
 1. "CANCEL_AND_WAIT": This will cancel all other currently queued jobs and return the cluster to a waiting state ready for new job submissions.
-2. "CONTINUE": This will go to the next step regardless of if it failed or not.
+2. "CONTINUE": This will go to the next step regardless if it failed or not.
 
 __Note__: We have removed the ability to terminate the job flow on failure, to terminate you will need to use the `down` command.
+
+Additionally, Dataflow Runner can acquire a lock before starting the job which can prevent other
+jobs from running at the same time. Its release will happen when:
+
+- the job has terminated (whether successfully or with failure) with the `--softLock` flag
+- the job has succeeded with the `--lock` flag ("hard lock")
+
+As the above implies, if a job were to fail and the `--lock` flag was used, manual cleaning of the
+lock will be required.
+
+Additionally, supplying a [Consul](https://www.consul.io) address, through the `--consul` flag will
+make this lock distributed.
+
+When the `--consul` flag is used, the lock will be materialized by a key-value pair in Consul for
+which the key is the value supplied with the `--lock` or `--softLock` argument. Otherwise, it will
+be materialized by a file on the machine located at the specified path (either relative to your
+working directory or absolute).
 
 #### `down`: Terminates a running EMR cluster
 
@@ -126,6 +146,9 @@ USAGE:
 OPTIONS:
    --emr-config value    EMR config path
    --emr-playbook value  Playbook path
+   --lock value          Path to the lock held for the duration of the jobflow steps. This is materialized by a file or a KV entry in Consul depending on the --consul flag.
+   --softLock value      Path to the lock held for the duration of the jobflow steps. This is materialized by a file or a KV entry in Consul depending on the --consul flag. Released no matter if the operation failed or succeeded.
+   --consul value        Address of the Consul server used for distributed locking
    --vars value          Variables that will be used by the templater
 ```
 
@@ -163,9 +186,9 @@ For example to use the `--vars` argument with a playbook step:
     "com.snowplowanalytics.hadoop.scalding.SnowplowEventRecoveryJob",
     "--hdfs",
     "--input",
-    "hdfs:///local/monthly/{{ .inputVariable}}",
+    "hdfs:///local/monthly/{{.inputVariable}}",
     "--output",
-    "hdfs:///local/recovery/{{ .outputVariable}}"
+    "hdfs:///local/recovery/{{.outputVariable}}"
   ]
 }
 ```
@@ -198,7 +221,13 @@ This would resolve to:
 The following custom functions are also supported:
 
 * `nowWithFormat [timeFormat]`: where `timeFormat` is a valid Golang [time format][go-time-format]
+* `timeWithFormat [epoch] [timeFormat]`: where `epoch` is the number of seconds elapsed between
+January 1st 1970 and a certain point in time as a string and `timeFormat` is valid Golang
+[time format][go-time-format]
 * `systemEnv "ENV_VAR"`: where `ENV_VAR` is a key for a valid environment variable
+* `base64 [string]`: will base64-encode the string passed as argument
+* `base64File "path/to/file.txt"`: will base64-encode the content of the file located at the path
+passed as argument
 
 [go-text-template]: http://golang.org/pkg/text/template/
 [go-time-format]: http://golang.org/pkg/time/#Time.Format

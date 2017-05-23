@@ -4,13 +4,13 @@
 
 Dataflow runner is a zero-dependency binary and can be found at the following locations:
 
-* Linux: http://dl.bintray.com/snowplow/snowplow-generic/dataflow_runner_0.2.0_linux_amd64.zip
-* Windows: http://dl.bintray.com/snowplow/snowplow-generic/dataflow_runner_0.2.0_windows_amd64.zip
-* macOS: http://dl.bintray.com/snowplow/snowplow-generic/dataflow_runner_0.2.0_darwin_amd64.zip
+* Linux: http://dl.bintray.com/snowplow/snowplow-generic/dataflow_runner_0.3.0_linux_amd64.zip
+* Windows: http://dl.bintray.com/snowplow/snowplow-generic/dataflow_runner_0.3.0_windows_amd64.zip
+* macOS: http://dl.bintray.com/snowplow/snowplow-generic/dataflow_runner_0.3.0_darwin_amd64.zip
 
 Once downloaded, unzip it (Linux for example):
 
-`$ unzip dataflow_runner_0.2.0_linux_amd64.zip`
+`$ unzip dataflow_runner_0.3.0_linux_amd64.zip`
 
 Run it like so:
 
@@ -23,7 +23,7 @@ USAGE:
    dataflow-runner [global options] command [command options] [arguments...]
 
 VERSION:
-   0.2.0
+   0.3.0
 
 AUTHOR:
    Joshua Beemster <support@snowplowanalytics.com>
@@ -36,6 +36,7 @@ COMMANDS:
      help, h        Shows a list of commands or help for one command
 
 GLOBAL OPTIONS:
+   --log-level value  logging level, possible values are debug,info,warning,error,fatal,panic (default: "info")
    --help, -h     show help
    --version, -v  print the version
 
