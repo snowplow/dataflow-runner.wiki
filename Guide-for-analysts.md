@@ -4,15 +4,15 @@ Assuming you are running on **64bit**:
 
 ```bash
 # Linux
-$host wget http://dl.bintray.com/snowplow/snowplow-generic/dataflow_runner_0.3.0_linux_amd64.zip
-$host unzip dataflow_runner_0.3.0_linux_amd64.zip
+$host wget http://dl.bintray.com/snowplow/snowplow-generic/dataflow_runner_0.4.0_linux_amd64.zip
+$host unzip dataflow_runner_0.4.0_linux_amd64.zip
 
 # Windows
-C:\> Invoke-WebRequest -OutFile dataflow_runner_0.3.0_windows_amd64.zip http://dl.bintray.com/snowplow/snowplow-generic/dataflow_runner_0.3.0_windows_amd64.zip
+C:\> Invoke-WebRequest -OutFile dataflow_runner_0.4.0_windows_amd64.zip http://dl.bintray.com/snowplow/snowplow-generic/dataflow_runner_0.4.0_windows_amd64.zip
 
 # macOS
-$host wget http://dl.bintray.com/snowplow/snowplow-generic/dataflow_runner_0.3.0_darwin_amd64.zip
-$host unzip dataflow_runner_0.3.0_darwin_amd64.zip
+$host wget http://dl.bintray.com/snowplow/snowplow-generic/dataflow_runner_0.4.0_darwin_amd64.zip
+$host unzip dataflow_runner_0.4.0_darwin_amd64.zip
 ```
 
 See the [User Guide](#user_quide) section below for more.
@@ -66,6 +66,7 @@ USAGE:
 OPTIONS:
    --emr-playbook value  Playbook path
    --emr-cluster value   Jobflow ID
+   --log-failed-steps    Whether or not to retrieve and display the logs for any failed step
    --async               Asynchronous execution of the jobflow steps
    --lock value          Path to the lock held for the duration of the jobflow steps. This is materialized by a file or a KV entry in Consul depending on the --consul flag.
    --softLock value      Path to the lock held for the duration of the jobflow steps. This is materialized by a file or a KV entry in Consul depending on the --consul flag. Released no matter if the operation failed or succeeded.
@@ -107,6 +108,9 @@ which the key is the value supplied with the `--lock` or `--softLock` argument. 
 be materialized by a file on the machine located at the specified path (either relative to your
 working directory or absolute).
 
+Finally, the `--log-failed-steps` flag will log every log file produced by every step which ended
+up in the `FAILED` state to stdout.
+
 #### `down`: Terminates a running EMR cluster
 
 ```bash
@@ -146,6 +150,7 @@ USAGE:
 OPTIONS:
    --emr-config value    EMR config path
    --emr-playbook value  Playbook path
+   --log-failed-steps    Whether or not to retrieve and display the logs for any failed step
    --lock value          Path to the lock held for the duration of the jobflow steps. This is materialized by a file or a KV entry in Consul depending on the --consul flag.
    --softLock value      Path to the lock held for the duration of the jobflow steps. This is materialized by a file or a KV entry in Consul depending on the --consul flag. Released no matter if the operation failed or succeeded.
    --consul value        Address of the Consul server used for distributed locking
