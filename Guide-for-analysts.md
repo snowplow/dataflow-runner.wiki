@@ -173,6 +173,40 @@ A playbook consists of one of more _steps_. Steps are added to the cluster and r
 
 For the playbook template see: [config/playbook.json.sample](https://github.com/snowplow/dataflow-runner/blob/master/config/playbook.json.sample)
 
+### AWS credentials
+
+You will have noticed that, in both the cluster and playbook configurations, you need to fill out
+a `credentials` section.
+
+You can fill this section in three different ways:
+
+- if you're using [IAM](https://aws.amazon.com/iam/):
+
+```json
+"credentials": {
+    "accessKeyId": "iam",
+    "secretAccessKey": "iam"
+}
+```
+
+- if you're using environment variables (`AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` respectively):
+
+```json
+"credentials": {
+    "accessKeyId": "env",
+    "secretAccessKey": "env"
+}
+```
+
+- if you want to add them statically:
+
+```json
+"credentials": {
+    "accessKeyId": "AK",
+    "secretAccessKey": "1234"
+}
+```
+
 <a name="templates" />
 
 ### Templates
